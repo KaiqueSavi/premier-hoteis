@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BOOKING_URL } from '@/config/booking';
 
 export default function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,6 +30,14 @@ export default function Header() {
             <div className="flex justify-center items-center relative py-2">
                 <a href="/">
                     <img src="/images/Logo.svg" alt="Premiêr Hotéis" />
+                </a>
+
+                {/* Reserve aqui (motor de reservas) */}
+                <a
+                    href={BOOKING_URL}
+                    className="hidden md:inline-block absolute right-8 top-1/2 -translate-y-1/2 bg-[#b30000] text-white font-bold text-[13px] py-3 px-8 rounded-xl hover:bg-red-800 transition-colors uppercase tracking-wide"
+                >
+                    Reserve aqui
                 </a>
 
                 {/* Mobile Hamburger Button */}
@@ -137,6 +146,14 @@ export default function Header() {
                             )
                         })}
                     </ul>
+                    <div className="px-6 py-4">
+                        <a
+                            href={BOOKING_URL}
+                            className="block w-full bg-[#b30000] text-white font-bold text-sm py-3.5 rounded-xl text-center hover:bg-red-800 transition-colors uppercase tracking-wide"
+                        >
+                            Reserve aqui
+                        </a>
+                    </div>
                 </div>
             )}
         </header>
