@@ -7,6 +7,8 @@ import Unitys from "@/components/Unitys";
 import Menu from "@/components/Menu";
 import BookingBar from "@/components/BookingBar";
 import ReserveCta from "@/components/ReserveCta";
+import VideoTour from "@/components/VideoTour";
+import { videosHome } from "@/config/videos";
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -17,6 +19,12 @@ import ReserveCta from "@/components/ReserveCta";
     <BookingBar client:load />
     <Bedrooms client:load />
     <Unitys client:load />
+    <VideoTour
+        client:visible
+        title="Conheça o hotel por dentro"
+        description="Vídeos dos quartos e do café da manhã das unidades Barueri e Jandira. Toque para assistir."
+        videos={videosHome}
+    />
     <ReserveCta
         title="Garanta já a sua hospedagem!"
         description="Reserve direto pelo nosso sistema on-line, nas unidades Barueri ou Jandira."

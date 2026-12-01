@@ -13,12 +13,12 @@ const menuItems = [
     },
     {
         category: 'LANCHES E PIZZAS',
-        image: '/images/Menu/lanchesPizzas(2).png',
+        image: '/images/menu-novo/lanches-pizzas.jpg',
         description: 'Hambúrgueres diversos, Beirutes, Especial Contra Filé, Bauru, Misto Quente, Combos, Pizzas...',
     },
     {
         category: 'SOBREMESAS',
-        image: '/images/Menu/sobremesas(2).jpeg',
+        image: '/images/menu-novo/sobremesas.jpg',
         description: 'Pudim de Leite\nSobremesas Cacau Show®',
     }
 ];

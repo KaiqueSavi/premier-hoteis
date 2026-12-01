@@ -3,22 +3,22 @@ import React from 'react';
 const rooms = [
     {
         title: 'Quarto Individual',
-        image: '/images/Badrooms/quartosolteiro (2).png', // Placeholder path
+        image: '/images/quartos/home/individual.jpg',
         amenities: ['WIFI GRATUITO', 'BANHEIRO PRIVATIVO', 'SERVIÇO DE QUARTO'],
     },
     {
         title: 'Quarto Casal',
-        image: '/images/Badrooms/quartocasal (2).PNG', // Placeholder path
+        image: '/images/quartos/home/casal.jpg',
         amenities: ['WIFI GRATUITO', 'BANHEIRO PRIVATIVO', 'SERVIÇO DE QUARTO'],
     },
     {
         title: 'Quarto Duplo',
-        image: '/images/Badrooms/quartoduplo (2).png', // Placeholder path
+        image: '/images/quartos/home/duplo.jpg',
         amenities: ['WIFI GRATUITO', 'BANHEIRO PRIVATIVO', 'SERVIÇO DE QUARTO'],
     },
     {
         title: 'Quarto Triplo',
-        image: '/images/Badrooms/quartotriplo (2).PNG', // Placeholder path
+        image: '/images/quartos/home/triplo.jpg',
         amenities: ['WIFI GRATUITO', 'BANHEIRO PRIVATIVO', 'SERVIÇO DE QUARTO'],
     },
 ];

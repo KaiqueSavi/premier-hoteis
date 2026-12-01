@@ -10,7 +10,8 @@ const rooms = [
         capacity: 'Individual - 1 Cama de solteiro',
         amenities: jandiraAmenities,
         images: [
-            '/images/QuartosJandira/quartoIndividualDeluxe.png'
+            '/images/quartos/jandira/individual-deluxe-1.jpg',
+            '/images/quartos/jandira/individual-deluxe-2.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511996297158'
     },
@@ -20,9 +21,9 @@ const rooms = [
         capacity: '1 Cama de casal - p/ 2 pessoas',
         amenities: jandiraAmenities,
         images: [
-            '/images/QuartosJandira/SuiteStandard(3).png',
-            '/images/QuartosJandira/SuiteStandard (1).png',
-            '/images/QuartosJandira/SuiteStandard (2).png'
+            '/images/quartos/jandira/suite-standard-1.jpg',
+            '/images/quartos/jandira/suite-standard-2.jpg',
+            '/images/quartos/jandira/suite-standard-3.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511996297158'
     },
@@ -32,8 +33,8 @@ const rooms = [
         capacity: '2 Camas de solteiro - p/ 2 pessoa',
         amenities: jandiraAmenities,
         images: [
-            '/images/QuartosJandira/QuartoTwinDeluxe (1).png',
-            '/images/QuartosJandira/QuartoTwinDeluxe (2).png'
+            '/images/quartos/jandira/twin-deluxe-1.jpg',
+            '/images/quartos/jandira/twin-deluxe-2.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511996297158'
     },
@@ -43,15 +44,18 @@ const rooms = [
         capacity: 'Para 3 pessoas',
         amenities: jandiraAmenities,
         images: [
-            '/images/QuartosJandira/QuartoTriploDeluxe(3).png',
-            '/images/QuartosJandira/QuartoTriploDeluxe(4).png'
+            '/images/quartos/jandira/triplo-deluxe-1.jpg',
+            '/images/quartos/jandira/triplo-deluxe-2.jpg',
+            '/images/quartos/jandira/triplo-deluxe-3.jpg',
+            '/images/quartos/jandira/triplo-deluxe-4.jpg',
+            '/images/quartos/jandira/triplo-deluxe-5.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511996297158'
     }
 ];
 
 // Reusable Carousel Component for each room
-const RoomCarousel = ({ images }: { images: string[] }) => {
+const RoomCarousel = ({ images, title }: { images: string[]; title: string }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const nextSlide = () => {
@@ -74,7 +78,7 @@ const RoomCarousel = ({ images }: { images: string[] }) => {
                         <img
                             key={index}
                             src={src}
-                            alt={`Room view ${index + 1}`}
+                            alt={`${title} - foto ${index + 1}`}
                             className="w-full h-full object-cover flex-shrink-0"
                         />
                     ))}
@@ -132,7 +136,7 @@ export default function Carrossel() {
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-20 md:gap-y-16">
                 {rooms.map((room) => (
                     <div key={room.id} className="flex flex-col items-center">
-                        <RoomCarousel images={room.images} />
+                        <RoomCarousel images={room.images} title={room.title} />
                         
                         <div className="mt-4 text-center flex flex-col items-center flex-grow">
                             <h3 

@@ -8,9 +8,8 @@ const rooms = [
         capacity: '2 Camas de solteiro - 2 pessoas',
         amenities: 'Ar condicionado - Wifi - Tv com canais a cabo - Banheiro privativo - Artigos de toalete gratuitos - Toalete - Toalhas - Piso de azulejo/mármore - Mesa - Telefone - Ferro de engomar - Rádio - Secador de cabelo - Serviço de despertar - Guarda-roupa ou armário - Mesa de jantar - Arara - Papel higiênico',
         images: [
-            '/images/HotelTwinDeluxe(3).png',
-            '/images/HotelTwinDeluxe(1).png',
-            '/images/HotelTwinDeluxe(2).png'
+            '/images/quartos/barueri/twin-deluxe-1.jpg',
+            '/images/quartos/barueri/twin-deluxe-2.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511995955871'
     },
@@ -20,9 +19,11 @@ const rooms = [
         capacity: '1 Cama de casal - 2 pessoas',
         amenities: 'Ar condicionado - Wifi - Tv com canais a cabo - Banheiro privativo - Artigos de toalete gratuitos - Toalete - Toalhas - Piso de azulejo/mármore - Mesa - Telefone - Ferro de engomar - Rádio - Secador de cabelo - Serviço de despertar - Guarda-roupa ou armário - Mesa de jantar - Arara - Papel higiênico',
         images: [
-            '/images/SuiteStandard(3).png',
-            '/images/SuiteStandard (1).png',
-            '/images/SuiteStandard (2).png'
+            '/images/quartos/barueri/suite-standard-1.jpg',
+            '/images/quartos/barueri/suite-standard-2.jpg',
+            '/images/quartos/barueri/suite-standard-3.jpg',
+            '/images/quartos/barueri/suite-standard-4.jpg',
+            '/images/quartos/barueri/suite-standard-5.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511995955871'
     },
@@ -32,16 +33,17 @@ const rooms = [
         capacity: '1 Cama de casal - 1 pessoa',
         amenities: 'Ar condicionado - Wifi - Tv com canais a cabo - Banheiro privativo - Artigos de toalete gratuitos - Toalete - Toalhas - Piso de azulejo/mármore - Mesa - Telefone - Ferro de engomar - Rádio - Secador de cabelo - Serviço de despertar - Guarda-roupa ou armário - Mesa de jantar - Arara - Papel higiênico',
         images: [
-            '/images/QuartoTwinDeluxe(3).png',
-            '/images/QuartoTwinDeluxe (1).png',
-            '/images/QuartoTwinDeluxe (2).png'
+            '/images/quartos/barueri/individual-1.jpg',
+            '/images/quartos/barueri/individual-2.jpg',
+            '/images/quartos/barueri/individual-3.jpg',
+            '/images/quartos/barueri/individual-4.jpg'
         ],
         whatsappLink: 'https://api.whatsapp.com/send?phone=5511995955871'
     }
 ];
 
 // Reusable Carousel Component for each room
-const RoomCarousel = ({ images }: { images: string[] }) => {
+const RoomCarousel = ({ images, title }: { images: string[]; title: string }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const nextSlide = () => {
@@ -64,7 +66,7 @@ const RoomCarousel = ({ images }: { images: string[] }) => {
                         <img
                             key={index}
                             src={src}
-                            alt={`Room view ${index + 1}`}
+                            alt={`${title} - foto ${index + 1}`}
                             className="w-full h-full object-cover flex-shrink-0"
                         />
                     ))}
@@ -120,7 +122,7 @@ export default function Carrossel() {
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 md:gap-20">
                 {rooms.map((room) => (
                     <div key={room.id} className="flex-1 flex flex-col items-center">
-                        <RoomCarousel images={room.images} />
+                        <RoomCarousel images={room.images} title={room.title} />
                         
                         <div className="mt-4 text-center flex flex-col items-center flex-grow">
                             <h3 
